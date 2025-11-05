@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Kelly Elise Daniel" />
+    <title>Form Results</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main>
+      <h1>Form Submission Results</h1>
+      <div id="results"></div>
+      <p><a href="index.html">← Back to Form</a></p>
+    </main>
+
+    <!-- Inline JavaScript starts here -->
+    <script>
+      let resultsEl, params, fieldsMap, orderedKeys, value;
+
+      resultsEl = document.getElementById("results");
+      params = new URLSearchParams(window.location.search);
+
+      fieldsMap = {
+        fname: "First Name",
+        email: "Email",
+        age: "Age",
+        date: "Birthday",
+        phoneNumber: "Phone",
+        Winter: "Favorite Season: Winter",
+        Summer: "Favorite Season: Summer",
+        username: "User Name",
+        preference: "Night/Day Preference",
+        faveDay: "Favorite Weekday(s)",
+        password: "Password",
+        opinion: "Opinion",
+        webUrl: "Website URL",
+        favecolor: "Favorite Color",
+        sessionId: "Session ID",
+      };
+
+      orderedKeys = [
+        "fname",
+        "email",
+        "username",
+        "password",
+        "phoneNumber",
+        "age",
+        "date",
+        "Winter",
+        "Summer",
+        "preference",
+        "faveDay",
+        "opinion",
+        "webUrl",
+        "favecolor",
+        "sessionId",
+      ];
+
+      orderedKeys.forEach((key) => {
+        if (!fieldsMap[key]) return;
+
+        if (key === "faveDay") {
+          const days = params.getAll(key);
+          if (days.length) {
+            const wrap = document.createElement("div");
+            wrap.className = "result-row";
+            const k = document.createElement("strong");
+            k.textContent = fieldsMap[key] + ": ";
+            const v = document.createElement("span");
+            v.textContent = days.join(", ");
+            wrap.appendChild(k);
+            wrap.appendChild(v);
+            resultsEl.appendChild(wrap);
+          }
+          return;
+        }
+
+        if (key === "Winter" || key === "Summer") {
+          if (params.has(key)) {
+            value = params.get(key);
+            const wrap = document.createElement("div");
+            wrap.className = "result-row";
+            const k = document.createElement("strong");
+            k.textContent = fieldsMap[key] + ": ";
+            const v = document.createElement("span");
+            v.textContent = value === "on" ? "Yes" : value;
+            wrap.appendChild(k);
+            wrap.appendChild(v);
+            resultsEl.appendChild(wrap);
+          }
+          return;
+        }
+
+        if (params.has(key)) {
+          value = params.get(key);
+          const wrap = document.createElement("div");
+          wrap.className = "result-row";
+          const k = document.createElement("strong");
+          k.textContent = fieldsMap[key] + ": ";
+          const v = document.createElement("span");
+          v.textContent = value;
+          wrap.appendChild(k);
+          wrap.appendChild(v);
+          resultsEl.appendChild(wrap);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Kelly Daniel" />
+    <title>Form Assignment</title>
+
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ===== MAIN FORM START ===== -->
+    <!-- Sends to results.html using GET -->
+    <form action="results.html" method="get">
+      <!-- First Name Field -->
+      <div>
+        <label for="fname">First Name</label>
+        <input
+          type="text"
+          name="fname"
+          id="fname"
+          placeholder="First Name"
+          required
+        />
+      </div>
+
+      <!-- Email Field -->
+      <div>
+        <label for="email">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Email"
+          required
+        />
+      </div>
+
+      <!-- Age Field -->
+      <div>
+        <label for="age">Age</label>
+        <!-- step=2 means input increases by 2 when using arrows -->
+        <input
+          type="number"
+          name="age"
+          id="age"
+          min="18"
+          max="130"
+          step="2"
+          placeholder="Enter Age"
+          required
+        />
+      </div>
+
+      <!-- Date Field -->
+      <div>
+        <label for="date">Birthday</label>
+
+        <input type="date" name="date" id="date" required min="2022-01-01" />
+      </div>
+
+      <!-- Phone Field -->
+      <div>
+        <label for="phoneNumber">Phone</label>
+        <input
+          type="tel"
+          name="phoneNumber"
+          id="phoneNumber"
+          placeholder="555-123-4567"
+        />
+      </div>
+
+      <!-- Checkboxes for favorite season (multiple selections allowed) -->
+      <div>
+        <p>Favorite Season:</p>
+        <label>
+          Winter
+          <input type="checkbox" name="Winter" id="Winter" />
+        </label>
+        <label>
+          Summer
+          <input type="checkbox" name="Summer" id="Summer" />
+        </label>
+      </div>
+
+      <!-- Username Field -->
+      <div>
+        <label for="username">User Name</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          placeholder="Username"
+          required
+        />
+      </div>
+
+      <!-- Radio Buttons: user must choose only one -->
+      <div>
+        <p>Do you prefer Nighttime or Daytime?</p>
+        <label>
+          Night
+          <input type="radio" name="preference" id="night" value="Night" />
+        </label>
+        <label>
+          Day
+          <input type="radio" name="preference" id="day" value="Day" />
+        </label>
+      </div>
+
+      <!-- Drop-down (multiple select) for favorite weekday -->
+      <div>
+        <label for="faveDay">Favorite Weekday</label>
+
+        <select name="faveDay" id="faveDay" multiple>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday" selected>Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+      </div>
+
+      <!-- Password Field -->
+      <div>
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Password"
+          required
+        />
+      </div>
+
+      <!-- Text area for user comments/opinion-->
+      <div>
+        <label for="opinion">Tell us what you think</label>
+        <textarea
+          name="opinion"
+          id="opinion"
+          placeholder="Your comments here..."
+        ></textarea>
+      </div>
+
+      <!-- URL Input -->
+      <div>
+        <label for="webUrl">Website URL</label>
+        <input
+          type="url"
+          name="webUrl"
+          id="webUrl"
+          placeholder="https://example.com"
+        />
+      </div>
+
+      <!-- Color Picker -->
+      <div>
+        <label for="favecolor">Favorite Color</label>
+        <input type="color" name="favecolor" id="favecolor" />
+      </div>
+
+      <!-- Hidden input - inv to user -->
+      <input
+        type="hidden"
+        name="sessionId"
+        id="sessionId"
+        value="secretRandomNumberUsedToManageTheSession"
+      />
+
+      <!-- Buttons for Reset and Submit -->
+      <div>
+        <button type="reset">Reset</button>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <!-- Form to upload files -->
+    <div>
+      <form action="results.html" method="get" enctype="multipart/form-data">
+        <label for="fileUpload">File Upload</label>
+        <input type="file" name="fileUpload" id="fileUpload" />
+      </form>
+    </div>
+  </body>
+</html>
